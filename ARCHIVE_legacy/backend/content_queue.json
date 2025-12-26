@@ -1,0 +1,42 @@
+[
+    {
+        "keyword": "Qu\u00e9 hacer si el SAT te audita",
+        "intention": "De P\u00e1nico",
+        "title": "\u00a1URGENTE! \u00bfEl SAT te est\u00e1 auditando? 7 Pasos CRUCIALES para Protegerte (Gu\u00eda 2024)",
+        "gap": "Muchas gu\u00edas son gen\u00e9ricas. Esta se enfoca en el p\u00e1nico inmediato y la necesidad de acci\u00f3n r\u00e1pida, ofreciendo pasos pr\u00e1cticos y urgentes.",
+        "status": "pending",
+        "id": "kw_1"
+    },
+    {
+        "keyword": "Multas SAT por auditor\u00eda",
+        "intention": "Informativa/Transaccional",
+        "title": "Multas del SAT por Auditor\u00eda: \u00a1Evita pagar una fortuna! Tabla actualizada 2024 + C\u00f3mo impugnar",
+        "gap": "Detallar los diferentes tipos de multas, con ejemplos num\u00e9ricos y estrategias para impugnar, es un vac\u00edo com\u00fan. La intenci\u00f3n es informativa pero con un \u00e1ngulo transaccional (evitar pagar).",
+        "status": "pending",
+        "id": "kw_2"
+    },
+    {
+        "keyword": "Derechos del contribuyente ante una auditor\u00eda del SAT",
+        "intention": "Informativa",
+        "title": "Tus Derechos Secretos en una Auditor\u00eda del SAT: Lo que el fisco NO quiere que sepas (Gu\u00eda Definitiva)",
+        "gap": "La mayor\u00eda de los contribuyentes desconocen sus derechos. Un art\u00edculo que los exponga de forma clara y contundente genera confianza y autoridad.",
+        "status": "pending",
+        "id": "kw_3"
+    },
+    {
+        "keyword": "C\u00f3mo prepararse para una auditor\u00eda del SAT",
+        "intention": "Informativa",
+        "title": "Auditor\u00eda del SAT: \u00a1Blindaje Total! La checklist DEFINITIVA para estar 100% preparado (2024)",
+        "gap": "Una checklist descargable y accionable para la preparaci\u00f3n previa, incluyendo documentos clave, simulacros y errores comunes a evitar.",
+        "status": "pending",
+        "id": "kw_4"
+    },
+    {
+        "keyword": "Estrategias de defensa ante una auditor\u00eda del SAT",
+        "intention": "Transaccional",
+        "title": "\u00a1Defi\u00e9ndete del SAT! Las 5 Estrategias LEGALES que te salvar\u00e1n de una auditor\u00eda fiscal (Revelado)",
+        "gap": "Muchos contenidos solo hablan de prevenci\u00f3n. Ofrecer estrategias de defensa concretas, con ejemplos de casos reales y el marco legal, atrae a quienes ya est\u00e1n en proceso de auditor\u00eda.",
+        "status": "pending",
+        "id": "kw_5"
+    }
+]

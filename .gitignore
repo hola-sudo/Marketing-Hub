@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.so
+.venv/
+venv/
+.env
+*.log
+
+# Node
+node_modules/
+*.cache/
+.dist/
+dist/
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build artifacts
+*.egg-info/
+.eggs/
+.mypy_cache/
+pytest_cache/
+.coverage
+
+# Local DB / temp files
+*.sqlite3
+editorial.db
+/tmp/
+
+# Cloud / secrets (kept via Secret Manager)
+backend/.env
+backend_apis/.env
+
+# Alembic cache
+alembic/*.pyc
+
+# GitHub workflows temporary
+.tmp/
+
+# PDFs and large assets (recommend LFS)
+*.pdf
+*.bin
+*.zip

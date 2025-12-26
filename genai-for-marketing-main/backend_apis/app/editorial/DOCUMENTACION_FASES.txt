@@ -1,0 +1,270 @@
+Contexto general del proyecto
+- Estamos construyendo un Equipo Editorial de Clase Mundial impulsado por agentes (Google Agents SDK + Vertex AI), capaz de producir contenidos de marketing de alto impacto, dirigidos a cohorts, con grounding real en una base de conocimiento propia (documentos internos) y fuentes externas verificadas.
+- La aplicación tendrá:
+  - Capa de conocimiento con ingesta/normalización, embeddings y RAG (citaciones y trazabilidad).
+  - Multi‑agente editorial (Strategy, Research, Outline, Writer, SEO, QA, Editor‑in‑Chief) con herramientas (RAG, CSE, scraper, evaluadores).
+  - Orquestación de workflows editoriales con estados, colas y reintentos, y evaluación de calidad (groundedness, SEO, compliance, legibilidad).
+  - Integraciones SEO (GSC/GA4) y CMS (publicación controlada) en fases posteriores.
+- Este documento se actualiza fase por fase para asegurar continuidad incluso ante incidentes; sirve como “fuente de verdad” técnica del backend.
+
+Fase 1 — Documentación técnica (Backend, no visual)
+
+Resumen de objetivos (Fase 1)
+- Convertir la base de documentos del repositorio (PDF/MD/TXT) en una base consultable con RAG para grounding.
+- Proveer endpoints de ingesta y búsqueda semántica con trazabilidad hacia los chunks fuente.
+- Integrar el Research Agent para que utilice RAG y devuelva hallazgos con citaciones estructuradas.
+- Mantener todo en backend; sin cambios visuales (frontend vendrá después).
+
+Alcance logrado
+- Modelado de datos (Pydantic) para documentos, chunks, búsqueda y citaciones.
+- Ingesta y normalización básica: MD/TXT, PDF (pypdf), chunking simple y metadatos.
+- RAG semántico en memoria con embeddings (Google Gemini si hay API key) + TF‑IDF como fallback y rerank híbrido.
+- Endpoints funcionales: /ingest, /search, /documents, /chunks.
+- Integración de agentes: ResearchSquadRAG consumiendo RAG, generando queries de verificación y citaciones.
+
+Estructura de archivos y módulos añadidos/modificados
+- backend/knowledge/models.py
+  - DocumentMeta, Document, Chunk, Citation, SearchFilters, SearchRequest, RetrievedContext, SearchResponse.
+- backend/knowledge/ingest.py
+  - ingest_file (md/txt/pdf), ingest_markdown, ingest_text.
+  - Chunking por tamaño (caracteres) conservando metadatos básicos.
+- backend/knowledge/pdf_parser.py
+  - extract_pdf_text (pypdf), con fallback seguro si no está disponible.
+- backend/retrieval/embedding_index.py
+  - Wrapper de embeddings: usa google‑genai (text‑embedding‑004) si GEMINI_API_KEY está presente; fallback hash‑TF normalizado.
+- backend/retrieval/rag_service.py
+  - RagIndex: índice en memoria con vectores TF‑IDF y (opcional) embeddings Gemini.
+  - Búsqueda híbrida: semántica (embeddings) + TF‑IDF y rerank/merge por máximo score.
+- backend/retrieval/citations.py
+  - contexts_to_citations: convierte contexts de RAG en estructura de citación.
+- backend/main.py (modificado)
+  - Carga .env (dotenv) y exposición de endpoints: /ingest, /search, /documents, /chunks.
+  - Registro in‑memory de documentos ingeridos (solo dev).
+  - Imports relativos para ejecución como paquete backend.
+- backend/agents.py (modificado)
+  - ResearchSquadRAG: nueva variante de investigación que usa RAG para grounding.
+  - Fix de prompt para evitar errores con llaves dentro de f‑strings.
+- backend/seo_engine.py (ajuste de import relativo)
+- Paquetes
+  - backend/__init__.py, backend/knowledge/__init__.py, backend/retrieval/__init__.py
+
+Variables de entorno y configuración
+- Archivo: backend/.env
+  - GEMINI_API_KEY: clave para google‑genai (familia Gemini). Si existe, se usan embeddings reales; si no, fallback local.
+- Carga de entorno
+  - main.py usa dotenv para cargar backend/.env de forma temprana: load_dotenv(..."backend/.env").
+
+Endpoints (Fase 1)
+- POST /ingest
+  - Body: { "file_path": "ruta_local", "cohort": "opcional", "topic": "opcional" }
+  - Soporta: .md, .txt; .pdf (texto via pypdf) y fallback a .txt pareado si existe.
+  - Respuesta: { "document_id": str, "chunks": int }
+- GET /search
+  - Query: query (str), cohort (opcional), topic (opcional), top_k (int, por defecto 8)
+  - Respuesta: { query, contexts: [ { chunk, score, provenance } ] }
+- GET /documents (dev)
+  - Lista documentos ingeridos en memoria: [ { document_id, ...meta } ]
+- GET /chunks (dev)
+  - Query: document_id, limit, offset. Pagina los chunks de un documento.
+
+Uso rápido (sin frontend)
+1) Ejecutar API
+- uvicorn backend.main:app --reload --port 8001
+2) Ingestar
+- POST /ingest con un archivo del repo (ej.: "Razonamiento para crear blogs (1).txt").
+3) Buscar
+- GET /search?query=metodologia&top_k=8
+4) Agentes (existentes)
+- /generate/strategy: genera brief estratégico.
+- /generate/research: utiliza ResearchSquadRAG para crear data_points y citaciones basadas en RAG.
+
+Detalles técnicos de RAG
+- Indexación
+  - TF‑IDF: tokenización simple, df/TF normalizado. Vectores por chunk.
+  - Embeddings: si hay GEMINI_API_KEY, usa text‑embedding‑004 para cada chunk y para la query.
+- Búsqueda
+  - Paso 1: embedding search (si disponible) → top_k*2.
+  - Paso 2: TF‑IDF scoring para toda la colección.
+  - Merge: por chunk_id, tomando el máximo score y ordenando desc.
+  - Salida: RetrievedContext con provenance { document_id, chunk_index }.
+
+Ingesta y chunking
+- MD/TXT: lectura directa, chunking por tamaño (aprox. 1.8k chars por bloque) preservando orden y metadatos básicos.
+- PDF: pypdf.extract_text por página; concatenación de páginas; chunking igual al de MD/TXT.
+- Metadatos
+  - title: nombre de archivo; language: "es" por defecto; cohort/topic opcionales.
+  - hash: sha256 del texto completo para deduplicación básica.
+
+Integración con Agentes (Google Agents SDK)
+- ResearchSquadRAG
+  - Genera 2‑3 queries a partir del brief (usando el modelo de LLM configurado en agents.py).
+  - Invoca RAG: SearchRequest(query=q, top_k=5).
+  - Deduplica contexts, construye data_points con snippets y produce citations.
+  - Output JSON: { terror_cases: [], data_points: [], citations: [], reasoning: "..." }.
+- Nota: Strategy y Production se mantienen; el refactor completo de squads y herramientas se ampliará en Fase 2+.
+
+Cómo modificar/componer
+- Cambiar chunking
+  - backend/knowledge/ingest.py → _simple_chunk(max_chars=...): ajustar tamaño; o reemplazar por chunking semántico por headings/tokens.
+- Sustituir embeddings backend
+  - backend/retrieval/embedding_index.py: cambiar modelo (p.ej., text-embedding-004) o agregar otro proveedor; la interfaz search/add_batch se mantiene.
+- Ajustar ranking
+  - backend/retrieval/rag_service.py: modificar combinación embedding/TF‑IDF (pesos, re‑rank BM25, diversidad por documento).
+- Ampliar metadatos/filtros
+  - Extender SearchFilters (knowledge/models.py) y aplicar filtros durante la iteración de chunks.
+- Endpoints extra
+  - Agregar /validate-citations para validar referencias y calcular groundedness (previsto en Fase 2).
+
+Pruebas y auditoría
+- Pruebas manuales ejecutadas:
+  - Ingesta de múltiples archivos del repo (.txt y .pdf→texto si disponible).
+  - Búsqueda semántica con GEMINI_API_KEY presente (embeddings reales) y validación de contexts.
+  - Ejecución de /generate/strategy (brief coherente) y /generate/research (data_points + citations).
+- Cómo probar rápido
+  - curl -s -X POST 'http://127.0.0.1:8001/ingest' -H 'Content-Type: application/json' -d '{"file_path":"Razonamiento para crear blogs (1).txt"}'
+  - curl -s 'http://127.0.0.1:8001/search?query=metodologia%20blogs&top_k=5'
+  - curl -s -X POST 'http://127.0.0.1:8001/generate/strategy' -H 'Content-Type: application/json' -d '{"topic":"Protección fiscal","cohort":"Médicos y Cirujanos"}'
+  - curl -s -X POST 'http://127.0.0.1:8001/generate/research' -H 'Content-Type: application/json' -d '{"strategy":"{...json del brief...}"}'
+
+Limitaciones actuales (conscientes en Fase 1)
+- Parser PDF básico: sin tablas ni OCR robusto.
+- Persistencia: índice y registros in‑memory para desarrollo (no DB todavía).
+- Citaciones: no validamos rangos ni URLs externas aún; pronto /validate-citations.
+- Filtros de búsqueda: cohort/topic no aplicados estrictamente al nivel de chunk.
+
+Próximos pasos (Fase 2, backend)
+- Integración Google Programmable Search (CSE) y scraper normalizado para fuentes web (completado a nivel de endpoints y agentes; requiere CSE_API_KEY y CSE_CX). 
+- Validador de citaciones y métricas de groundedness/coverage (endpoint /validate-citations listo; coverage por párrafo implementado cuando se provee paragraph_index).
+- Persistencia inicial: DB opcional (SQLite por defecto via DB_URL) ya conectada; migraciones formales con Alembic quedan pendientes para Cloud SQL. Endpoints /documents y /chunks consultan DB si está disponible.
+- Adapter de vector store preparado para migrar a Vertex Matching Engine sin romper contratos.
+
+Mantenimiento y buenas prácticas
+- Configuración vía backend/.env y Secret Manager (cuando migremos a GCP).
+- Logging estructurado y correlation‑id (a reforzar en Fase 2‑3).
+- Tests: añadir unit tests para ingest/chunker/retrieval (previstos en Fase 2).
+
+Historial de cambios clave (Fase 1)
+- Añadidos: knowledge/*, retrieval/*, paquetes __init__.py.
+- Modificados: main.py (dotenv, endpoints), agents.py (ResearchSquadRAG + fixes), seo_engine.py (imports).
+- Integrado: GEMINI_API_KEY para embeddings reales con fallback local.
+
+Fin de Fase 1.
+
+Fase 2 — Documentación técnica (Investigación Web, Validación y Persistencia inicial)
+
+Objetivo
+- Ampliar investigación con Web Search (Google CSE) y scraping, añadir validador de citaciones (groundedness y coverage) y habilitar persistencia inicial en DB.
+
+Componentes implementados
+- Web Search: backend/tools/web_search_cse.py
+  - search_cse(query, num) integra Google Programmable Search (CSE). Requiere variables CSE_API_KEY y CSE_CX en backend/.env.
+- Scraper ligero: backend/tools/url_scraper.py
+  - fetch_url(url) obtiene título y texto limpio para enriquecer citaciones web.
+- Integración en ResearchSquadRAG (backend/agents.py)
+  - Flujo: genera queries → RAG interno → CSE (si disponible) → scraping top links → citaciones externas con URL/título/snippet.
+  - Deduplicación por dominio y título para mejorar calidad.
+- Validador de citaciones: backend/validation/citation_validator.py
+  - POST /validate-citations: valida chunk_id o URL (alcanzable), calcula groundedness y coverage por párrafo cuando se provee paragraph_index.
+- Persistencia inicial (opcional): backend/db.py, backend/models_db.py
+  - Si hay SQLAlchemy instalado y DB_URL configurada, se crea el esquema y se persisten documentos/chunks/citations.
+  - Endpoints /documents y /chunks leen desde DB si hay filas; /citations/save requiere DB.
+
+Endpoints añadidos en Fase 2
+- GET /websearch?query=...&num=5 (dev)
+- POST /scrape { url } (dev)
+- POST /validate-citations { draft, citations[] }
+- POST /citations/save { citations[], piece_id?, section_id? } (requiere DB)
+
+Configuración y ejecución
+1) Variables de entorno (backend/.env)
+- GEMINI_API_KEY=... (para embeddings reales)
+- CSE_API_KEY=... (opcional; habilita websearch real)
+- CSE_CX=... (opcional; ID del motor de CSE)
+- DB_URL=sqlite:///./editorial.db (por defecto) o postgresql+psycopg2://user:pass@host/db
+
+2) Instalar dependencias
+- pip install -r backend/requirements.txt
+
+3) Correr API
+- uvicorn backend.main:app --reload --port 8001
+
+4) Pruebas de humo
+- POST /ingest con .txt o .pdf del repo
+- GET /search?query=...
+- GET /websearch?query=...
+- POST /generate/strategy → luego /generate/research para ver data_points y citations internas + externas (si CSE)
+- POST /validate-citations con borrador y citas para ver groundedness/coverage
+
+Estructura de datos en DB (inicial)
+- documents(id, title, source_type, uri, language, author, cohort, topic, hash, created_at)
+- document_chunks(id, document_id, chunk_index, text, page_start, page_end, line_start, line_end, headings_path, section_title, tokens)
+- citations(id, piece_id, section_id, paragraph_index, chunk_id, source_url, title, snippet, page, line_start, line_end, confidence, created_at)
+- sources(id, document_id?, url, domain, credibility_score, last_fetched_at) [reservado]
+
+Limitaciones y siguientes pasos de Fase 2
+- Migraciones Alembic pendientes para versionar esquema (SQLite/Postgres).
+- Mejorar scoring de deduplicación web y asignar credibility_score por dominio/listas blancas.
+- Incluir paragraph_index en citas emitidas por Writer/Research para coverage preciso.
+
+Guía rápida Alembic (cuando esté instalado)
+- Inicialización (una vez):
+  alembic init alembic
+- Configuración en alembic.ini → sqlalchemy.url=${DB_URL} o usar env var
+- Generar migración inicial:
+  alembic revision -m "init schema"
+- Aplicar migraciones:
+  alembic upgrade head
+
+Definition of Done Fase 2
+- Research produce citas internas y externas sin fallar (si no hay CSE, solo internas).
+- /validate-citations operativo con groundedness y coverage; admite paragraph_index.
+- DB operativa opcionalmente: persistencia de documentos/chunks/citations y lectura vía endpoints.
+
+Criterios de aceptación
+- Research no crashea sin CSE; con CSE configurado, agrega citas web relevantes.
+- Validador reporta >0 groundedness cuando hay citas válidas y coverage >0 cuando se incluyen paragraph_index.
+- DB_URL configurada permite ver documentos y chunks desde /documents y /chunks.
+
+Fin de Fase 2.
+
+Integración con la suite (genai-for-marketing-main)
+- Estructura final
+  - backend_apis/app/editorial: módulo completo (knowledge, retrieval, tools, validation, brain, agents, seo_engine, db, models_db, router)
+  - backend_apis/app/main.py: monta el router editorial con prefix /editorial
+  - backend_apis/requirements.txt: incluye python-dotenv, google-genai, SQLAlchemy, httpx, pypdf
+- Configuración de entorno (suite backend)
+  - Variables requeridas:
+    - GEMINI_API_KEY=...
+    - DB_URL=sqlite:///./editorial.db (o Postgres)
+    - CSE_API_KEY=..., CSE_CX=... (opcional para web search)
+  - Archivo .env recomendado en backend_apis/ o Secret Manager según despliegue
+- Migraciones DB (SQLite por defecto)
+  - export DB_URL=sqlite:///./editorial.db
+  - alembic upgrade head
+- Arranque del backend de la suite (modo paquete)
+  - Local dev: uvicorn app.main:app --port 8010 (desde genai-for-marketing-main/backend_apis)
+  - Cloud Run: usar Dockerfile y deploy_cloud_run.sh (requiere gcloud y proyecto GCP)
+  - Firebase Hosting: usar firebase.json para rewrites a Cloud Run (serviceId marketing-backend)
+  - (recomendado) uvicorn app.main:app --port 8010 (desde genai-for-marketing-main/backend_apis)
+  - Alternativa: uvicorn --app-dir genai-for-marketing-main/backend_apis/app main:app (requiere imports relativos válidos)
+- Smoke tests /editorial/*
+  - curl -s http://127.0.0.1:8010/editorial/health
+  - curl -s -X POST http://127.0.0.1:8010/editorial/ingest -H 'Content-Type: application/json' -d '{"file_path":"Razonamiento para crear blogs (1).txt"}'
+  - curl -s 'http://127.0.0.1:8010/editorial/search?query=metodologia&top_k=5'
+  - curl -s -X POST http://127.0.0.1:8010/editorial/generate/strategy -H 'Content-Type: application/json' -d '{"topic":"Protección fiscal","cohort":"Médicos y Cirujanos"}'
+  - curl -s -X POST http://127.0.0.1:8010/editorial/generate/research -H 'Content-Type: application/json' -d '{"strategy":"{...json...}"}'
+  - curl -s -X POST http://127.0.0.1:8010/editorial/validate-citations -H 'Content-Type: application/json' -d '{"draft":"texto...","citations":[...],"paragraph_index":0}'
+- Checklist de salud
+  - /editorial/health → ok
+  - /editorial/ingest → devuelve document_id y #chunks; /editorial/search → contexts con provenance
+  - /editorial/generate/* → sin errores; si CSE no está, Research regresa citas internas
+  - /editorial/validate-citations → groundedness/coverage > 0 cuando hay citas válidas
+- Notas operativas
+  - Para despliegue en Firebase Hosting + Cloud Run: actualizar .firebaserc con el project ID y ejecutar firebase init hosting y firebase deploy.
+  - Para Cloud Run directo: export PROJECT, REGION, GEMINI_API_KEY, DB_URL y ejecutar ./deploy_cloud_run.sh
+  - APP_CONFIG/CONFIG_TOML: si módulos de la suite esperan /app/config.toml en contenedor, proveerlo vía ConfigMap/Secret o ajustar utils a variables de entorno.
+  - Si aparece "attempted relative import with no known parent package": ejecutar uvicorn desde genai-for-marketing-main/backend_apis con app.main:app
+  - Alembic usa env.py referenciando el módulo editorial de la suite; export DB_URL antes de ejecutar
+  - Si alembic no está instalado: pip install -r backend_apis/requirements.txt
+
+

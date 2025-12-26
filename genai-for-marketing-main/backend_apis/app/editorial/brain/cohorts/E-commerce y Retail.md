@@ -1,0 +1,1 @@
+- **E-commerce y Retail**: Términos y condiciones, protección de datos, contratos con proveedores, cumplimiento de PROFECO.

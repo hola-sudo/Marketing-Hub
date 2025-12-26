@@ -1,0 +1,1 @@
+- **Médicos y Cirujanos**: Riesgo de responsabilidad civil, auditorías por ingresos altos, necesidad de contratos de prestación de servicios claros.

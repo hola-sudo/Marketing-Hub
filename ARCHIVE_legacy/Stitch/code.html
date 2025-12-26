@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial War Room Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#9c16e3",
+                        "primary-dark": "#7a10b3",
+                        "background-light": "#f7f6f8", // Not used heavily in this specific design due to dark mode enforcement
+                        "background-dark": "#0a0a0b", // Deep charcoal/black
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "glass-bg": "rgba(255, 255, 255, 0.03)",
+                        "glass-bg-hover": "rgba(255, 255, 255, 0.07)",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(156, 22, 227, 0.3)',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2); 
+        }
+        
+        /* Glassmorphism utility classes */
+        .glass-panel {
+            background: rgba(20, 10, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease-in-out;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(156, 22, 227, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-hidden h-screen w-full relative selection:bg-primary selection:text-white">
+<!-- Ambient Background Effects -->
+<div class="fixed top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary/20 blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-600/10 blur-[100px] pointer-events-none z-0"></div>
+<div class="relative z-10 flex h-full w-full">
+<!-- Sidebar: Agent Roster -->
+<aside class="w-72 flex-shrink-0 glass-panel border-r-0 border-r-glass-border flex flex-col justify-between h-full z-20">
+<div class="flex flex-col h-full">
+<!-- Branding -->
+<div class="p-6 border-b border-glass-border">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center shadow-glow">
+<span class="material-symbols-outlined text-white text-xl">auto_awesome</span>
+</div>
+<div>
+<h1 class="font-display font-bold text-lg leading-none tracking-wide">Nexus AI</h1>
+<span class="text-xs text-white/50 font-medium tracking-wider">WAR ROOM</span>
+</div>
+</div>
+</div>
+<!-- Agent List -->
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<div>
+<div class="flex items-center justify-between mb-4 px-2">
+<h2 class="text-xs font-bold text-white/40 uppercase tracking-widest font-display">Active Agents</h2>
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+</span>
+</div>
+<div class="space-y-3">
+<!-- Agent 1 -->
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Portrait of a male AI avatar with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4i5dyjoW23vRMVE8WqJKaXC4JRV6BLIzec3iRCCoA67L5nbJbqgm1wZy5OGgZN48g_2ATHPnGp6CK5GUifrVJkXwPki58oDmLCnjRcKL9b1MjjjHmEy_yCszn4pPi78-0t38o6gKV8xMI7X3DbBtQhI4pAT8FRlQ67DcAbTb0sKAupOipGuTOhZcssPc-FoOvBn5iYVRAPRgnKNTvq_GqwNi0l5NW_3GD3V9eeIZFigq_GpB-Nswl66JnB5C3lnrkVSIwFoj9Q5OH')"></div>
+<div class="absolute -bottom-1 -right-1 bg-background-dark rounded-full p-0.5">
+<div class="size-2.5 bg-green-500 rounded-full border border-background-dark"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-sm font-medium text-white truncate">Strategist Alpha</h3>
+<p class="text-xs text-primary animate-pulse-slow">Analyzing trends...</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-white/50 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-lg">settings</span>
+</button>
+</div>
+<!-- Agent 2 -->
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5 bg-white/[0.02]">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Portrait of a female AI avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBX3-knr621k38SNrBquhBQndArLGfV8sSA7Z3wQ5qRBwiIsqBa0f_kpGANKsbwUDmWqw_LWJL7zZ--M9t2ptMacX67r5U2-G5CwNQCfrWPMDZYFZ0fjf7fpLUo9ZA8AmxSppRLrqzdfeKz7gXgGAwfTQIBLEkyLlQ6dKmpc4EgSFGheeeR1C2GhSujiUUVTfbXu5wRQc478MQW3t8ks1ceN6BtrUFDoVMeZjYyHbheTLnTGL-p93TxnSFHoXliiqOR6pPmx8zQWVC8')"></div>
+<div class="absolute -bottom-1 -right-1 bg-background-dark rounded-full p-0.5">
+<div class="size-2.5 bg-amber-500 rounded-full border border-background-dark"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-sm font-medium text-white truncate">Writer Beta</h3>
+<p class="text-xs text-white/50">Drafting content</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-white/50 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-lg">settings</span>
+</button>
+</div>
+<!-- Agent 3 -->
+<div class="group flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors cursor-pointer border border-transparent hover:border-white/5">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Portrait of a male AI avatar in a suit" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNSmD_V0EQQ90a5ps6pOtG5AESETLA2N2UErDBZzHICcGD8ZUo5Wsp4UERI79vRFxqLu8BFKCnbwlhmQO7OVIat8LmUX9xruDNBCn3SH_VY7GKiwawaNRvdrv4ScdvmRmiLpyB6WRvGpgaBmJ45gQO7WawDmP-AUKMRF0hxPBzLw_-C2jQbatLatN1luTxcz9tYq6BFJETjtAZZQagN_W-Oq0XZCHfzikp0Vd2l5Z-GZh_0awlsVH4Iw2J0b2EJYHgXYDhr9z4bSU7')"></div>
+<div class="absolute -bottom-1 -right-1 bg-background-dark rounded-full p-0.5">
+<div class="size-2.5 bg-gray-500 rounded-full border border-background-dark"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-sm font-medium text-white truncate">SEO Guardian</h3>
+<p class="text-xs text-white/50">Idle</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-white/50 hover:text-white transition-opacity">
+<span class="material-symbols-outlined text-lg">settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Menu -->
+<div>
+<h2 class="text-xs font-bold text-white/40 uppercase tracking-widest font-display mb-3 px-2">System</h2>
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors text-left">
+<span class="material-symbols-outlined text-xl">database</span>
+                                Knowledge Base
+                            </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors text-left">
+<span class="material-symbols-outlined text-xl">history</span>
+                                Workflow Logs
+                            </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/5 rounded-lg transition-colors text-left">
+<span class="material-symbols-outlined text-xl">tune</span>
+                                Global Config
+                            </button>
+</div>
+</div>
+</div>
+<!-- User Profile -->
+<div class="p-4 border-t border-glass-border">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-white/5 border border-white/5">
+<div class="size-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-xs font-bold">JD</div>
+<div class="flex-1">
+<p class="text-sm font-medium">John Doe</p>
+<p class="text-xs text-white/50">Admin Access</p>
+</div>
+<span class="material-symbols-outlined text-white/50 text-sm">expand_more</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative min-w-0">
+<!-- Top Navigation / Action Bar -->
+<header class="h-18 flex-shrink-0 border-b border-glass-border glass-panel bg-opacity-40 flex items-center justify-between px-6 py-3 z-20">
+<div class="flex items-center gap-4">
+<h2 class="font-display font-semibold text-xl text-white">Campaign: Q3 Tech Trends</h2>
+<span class="px-2 py-0.5 rounded text-xs font-medium bg-green-500/20 text-green-400 border border-green-500/30">Active</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Methodology Selector (Reusing TextField style but inline) -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-white/50 text-lg">science</span>
+</div>
+<select class="appearance-none h-10 pl-10 pr-10 bg-[#2a1a33]/50 border border-[#543366] text-white text-sm rounded-lg focus:outline-none focus:border-primary hover:border-primary/50 transition-colors cursor-pointer min-w-[200px]">
+<option>Agile Editorial V2</option>
+<option>Deep Research Mode</option>
+<option>Rapid Fire Social</option>
+</select>
+<div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-white/50 text-lg">expand_more</span>
+</div>
+</div>
+<!-- Deploy Button (Reusing SingleButton style) -->
+<button class="flex items-center gap-2 h-10 px-5 bg-primary hover:bg-primary-dark text-white text-sm font-bold rounded-lg shadow-glow transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">rocket_launch</span>
+                        Deploy Team
+                    </button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10 text-white border border-white/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Stats Overview -->
+<div class="flex-shrink-0 p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stat Card 1 -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-1">
+<div class="flex items-center justify-between text-white/60 mb-1">
+<span class="text-xs font-medium uppercase tracking-wider">Active Workflows</span>
+<span class="material-symbols-outlined text-primary text-lg">schema</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-display font-bold text-white">4</span>
+<span class="text-xs text-green-400 font-medium mb-1">+2 running</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-1">
+<div class="flex items-center justify-between text-white/60 mb-1">
+<span class="text-xs font-medium uppercase tracking-wider">Words Gen</span>
+<span class="material-symbols-outlined text-primary text-lg">article</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-display font-bold text-white">12.5k</span>
+<span class="text-xs text-green-400 font-medium mb-1">+15% today</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-1">
+<div class="flex items-center justify-between text-white/60 mb-1">
+<span class="text-xs font-medium uppercase tracking-wider">Efficiency</span>
+<span class="material-symbols-outlined text-primary text-lg">bolt</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-display font-bold text-white">98%</span>
+<span class="text-xs text-green-400 font-medium mb-1">+1.2%</span>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="glass-card rounded-xl p-4 flex flex-col gap-1">
+<div class="flex items-center justify-between text-white/60 mb-1">
+<span class="text-xs font-medium uppercase tracking-wider">Budget Used</span>
+<span class="material-symbols-outlined text-primary text-lg">token</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-display font-bold text-white">450</span>
+<span class="text-xs text-white/40 font-medium mb-1">/ 1000 credits</span>
+</div>
+</div>
+</div>
+<!-- Kanban Canvas -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden px-6 pb-6 min-h-0">
+<div class="flex h-full gap-5 min-w-max">
+<!-- Column 1: Brief & Strategy -->
+<div class="w-80 flex flex-col rounded-xl bg-white/[0.02] border border-white/5 h-full">
+<div class="p-4 flex items-center justify-between border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-blue-500"></div>
+<h3 class="font-display font-semibold text-sm text-white">Brief &amp; Strategy</h3>
+</div>
+<span class="text-xs text-white/40 font-mono">2</span>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 custom-scrollbar">
+<!-- Card -->
+<div class="glass-card p-4 rounded-lg cursor-pointer group">
+<div class="flex gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">CONCEPT</span>
+</div>
+<h4 class="text-sm font-medium text-white mb-2 group-hover:text-primary transition-colors">AI in Healthcare 2025</h4>
+<div class="flex items-center justify-between mt-3">
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full border border-background-dark bg-gray-700 bg-cover" data-alt="Avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCc4FxTAmaRojYheMaWra6LUb2qjJmyBntNidNBeF_iTA_5239YlKeBnMidKh06LXBjKadPwaGcFutDukR7oR8w38kJMAFrEXhlzPtbldvNoPotAQ5nR4zDcleT8ZYh7AKpAdXTjpoGqTyniZPUHoCB8zxh1DKRHWwTvW2Wje3NevkAMwN5tIxuR2geC7epso9PduxXapZURwUj6fjgi7UxMi2ej5KxBWXWDsVhdkIgnyhp6SIyWLI1e8RIXqqA8JxVR1fUyjAzIIn')"></div>
+</div>
+<span class="text-xs text-white/40 flex items-center gap-1"><span class="material-symbols-outlined text-sm">attachment</span> 2</span>
+</div>
+</div>
+<!-- Card -->
+<div class="glass-card p-4 rounded-lg cursor-pointer group">
+<div class="flex gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">STRATEGY</span>
+</div>
+<h4 class="text-sm font-medium text-white mb-2 group-hover:text-primary transition-colors">Crypto Market Analysis</h4>
+<p class="text-xs text-white/50 line-clamp-2">Focus on Ethereum L2 solutions and scalability...</p>
+</div>
+</div>
+<button class="m-2 p-2 rounded-lg border border-dashed border-white/20 text-white/40 text-xs hover:text-white hover:border-white/40 hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Add Task
+                        </button>
+</div>
+<!-- Column 2: Research Data -->
+<div class="w-80 flex flex-col rounded-xl bg-white/[0.02] border border-white/5 h-full">
+<div class="p-4 flex items-center justify-between border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-amber-500"></div>
+<h3 class="font-display font-semibold text-sm text-white">Research Data</h3>
+</div>
+<span class="text-xs text-white/40 font-mono">1</span>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 custom-scrollbar">
+<!-- Card -->
+<div class="glass-card p-4 rounded-lg cursor-pointer group relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-sm font-medium text-white group-hover:text-primary transition-colors">Sustainable Energy Sources</h4>
+<span class="material-symbols-outlined text-amber-500 text-sm animate-pulse">sync</span>
+</div>
+<div class="space-y-2 mb-3">
+<div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-amber-500 w-3/4 rounded-full"></div>
+</div>
+<p class="text-xs text-white/60 flex justify-between">
+<span>Collecting sources...</span>
+<span>75%</span>
+</p>
+</div>
+<div class="flex flex-wrap gap-1">
+<span class="text-[10px] bg-white/5 px-1.5 py-0.5 rounded text-white/50 border border-white/5">15 PDFs</span>
+<span class="text-[10px] bg-white/5 px-1.5 py-0.5 rounded text-white/50 border border-white/5">4 URLs</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3: Live Writing -->
+<div class="w-80 flex flex-col rounded-xl bg-white/[0.02] border border-white/5 h-full">
+<div class="p-4 flex items-center justify-between border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-primary"></div>
+<h3 class="font-display font-semibold text-sm text-white">Live Writing</h3>
+</div>
+<span class="text-xs text-white/40 font-mono">1</span>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 custom-scrollbar">
+<!-- Card -->
+<div class="glass-card p-4 rounded-lg cursor-pointer group border-primary/30">
+<div class="flex gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary-200 border border-primary/30 flex items-center gap-1">
+<span class="size-1 bg-white rounded-full animate-pulse"></span> WRITING
+                                    </span>
+</div>
+<h4 class="text-sm font-medium text-white mb-2">Review: Apple Vision Pro</h4>
+<div class="p-2 bg-black/40 rounded border border-white/5 mb-3">
+<p class="text-[10px] font-mono text-gray-400 leading-relaxed">
+                                        The spatial computing era has arrived, but at a steep price. The hardware is <span class="text-primary animate-pulse">|</span>
+</p>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-xs text-white/40">
+<span class="material-symbols-outlined text-sm">schedule</span> 2m left
+                                    </div>
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full border border-background-dark bg-cover" data-alt="Avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1pJXznCyMIhJCEgBhAw5A-ASiu5NJ51TCo_b6ieYiwdLiHkKWKZU4wBw4cBeGs2UYtBWCH7I8hjtaAtk-R-Uc_sxddhhTWKEixDNeIRnQHKh_2EX-8WtJOsM4vdj7qc7pBZfJqKbYUe3Htv0hGB1x2L8EFo1uIUfxP7mj01YNKcvpsPwqPc6ZLpCdXhD8GjQrtvGJg6d4_-2f5yW8f4iNVqleEIs5ohywCa2fXwkHScc3wT03XZ5eqjHNHY4yEGOyBs_CftcQlQNC')"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 4: Quality Control & SEO -->
+<div class="w-80 flex flex-col rounded-xl bg-white/[0.02] border border-white/5 h-full">
+<div class="p-4 flex items-center justify-between border-b border-white/5">
+<div class="flex items-center gap-2">
+<div class="size-2 rounded-full bg-green-500"></div>
+<h3 class="font-display font-semibold text-sm text-white">QC &amp; SEO</h3>
+</div>
+<span class="text-xs text-white/40 font-mono">0</span>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 custom-scrollbar flex flex-col items-center justify-center text-white/20">
+<span class="material-symbols-outlined text-4xl mb-2">check_circle</span>
+<span class="text-sm">All clear</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Collapsable Thought Stream -->
+<div class="flex-shrink-0 border-t border-glass-border glass-panel bg-black/60 z-30 max-h-48 flex flex-col transition-all duration-300 group/terminal">
+<div class="px-4 py-2 border-b border-white/5 flex items-center justify-between bg-white/5 cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">terminal</span>
+<h3 class="text-xs font-bold uppercase tracking-widest text-white/70">Thought Stream</h3>
+</div>
+<div class="flex gap-2">
+<div class="size-2 rounded-full bg-red-500/50"></div>
+<div class="size-2 rounded-full bg-yellow-500/50"></div>
+<div class="size-2 rounded-full bg-green-500/50"></div>
+</div>
+</div>
+<div class="p-4 overflow-y-auto font-mono text-xs space-y-1.5 custom-scrollbar h-full">
+<div class="flex gap-3 text-white/60 hover:bg-white/5 px-2 py-0.5 rounded">
+<span class="text-white/30 w-16">[10:42:12]</span>
+<span class="text-blue-400 w-24">System</span>
+<span>Initializing collaborative workspace environment...</span>
+</div>
+<div class="flex gap-3 text-white/60 hover:bg-white/5 px-2 py-0.5 rounded">
+<span class="text-white/30 w-16">[10:42:15]</span>
+<span class="text-purple-400 w-24">Writer Beta</span>
+<span class="text-white">Integrating semantic keywords for "Spatial Computing"...</span>
+</div>
+<div class="flex gap-3 text-white/60 hover:bg-white/5 px-2 py-0.5 rounded">
+<span class="text-white/30 w-16">[10:42:18]</span>
+<span class="text-amber-400 w-24">Strategist</span>
+<span>Updating brief requirements based on new market data.</span>
+</div>
+<div class="flex gap-3 text-white/60 hover:bg-white/5 px-2 py-0.5 rounded">
+<span class="text-white/30 w-16">[10:42:22]</span>
+<span class="text-green-400 w-24">SEO Guard</span>
+<span>Flagging readability score decrease in section 3. Suggesting simplified syntax.</span>
+</div>
+<div class="flex gap-3 text-white/60 hover:bg-white/5 px-2 py-0.5 rounded animate-pulse">
+<span class="text-white/30 w-16">[10:42:25]</span>
+<span class="text-purple-400 w-24">Writer Beta</span>
+<span class="text-primary font-bold">Generating conclusion paragraph...</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

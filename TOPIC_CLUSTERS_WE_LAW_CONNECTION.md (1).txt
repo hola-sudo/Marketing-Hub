@@ -1,0 +1,334 @@
+ESTRUCTURA  FUNDAMENTAL  
+CAPA  1:  PROBLEMA  HUMANO  (Pánico,  frustración,  "El  SAT  me  va  a  quebrar")  
+CAPA
+ 
+2:
+ 
+LO
+ 
+QUE
+ 
+WE
+ 
+LAW
+ 
+HACE
+ 
+(Solución:
+ 
+Contratos
+ 
+con
+ 
+Materialidad
+ 
++
+ 
+Evidencia)
+ 
+CAPA
+ 
+3:
+ 
+OBJETIVO
+ 
+(Generar
+ 
+leads
+ 
+que
+ 
+pagan
+ 
+por
+ 
+urgencia)
+  
+COHORT  1:  AGENCIAS  CREATIVAS  
+ 
+TOPIC  CLUSTER:  "Tu  cliente  pidió  un  cambio.  Trabajaste  
+10
+ 
+horas.
+ 
+No
+ 
+cobraste."
+ 
+CAPA  1:  PROBLEMA  HUMANO  ●  Lo  que  siente:  Frustración  ("Trabajo  gratis"),  Impotencia  ("Si  cobro  se  enojan"),  
+Rabia
+ 
+interna.
+ ●  La  realidad  vivida:  Cliente  pide  cambio  →  Tú  lo  haces  por  miedo  →  No  cobras  
+→
+ 
+Margen
+ 
+muere.
+ ●  El  dolor:  Sin  contrato  claro,  la  línea  entre  "incluido"  y  "extra"  es  opinión,  no  ley.  CAPA  2:  LO  QUE  WE  LAW  HACE  ●  Contrato  Comercial  Personalizado:  Deﬁne  "3  rounds  de  cambios  incluidos".  ●  Anexo  de  Cambios:  Registra  cada  solicitud  como  "Extra"  con  precio  
+pre-aprobado.
+ ●  Resultado:  El  cliente  sabe  que  cada  "pequeño  cambio"  cuesta  dinero  antes  de  
+pedirlo.
+ CAPA  3:  OBJETIVO  DE  PUBLICAR  ●  Gancho:  "¿Estás  regalando  tu  margen  en  cambios?"  ●  Objetivo:  Atraer  dueños  de  agencia  cansados  de  perder  dinero.  ●  Conversión:  De  "miedo  a  cobrar"  a  "seguridad  contractual".   
+COHORT  2:  SOFTWARE  HOUSES  (RELOADED)  
+TOPIC  CLUSTER:  "Tu  Factura  de  Software  es  FALSA  (Hasta  
+que
+ 
+demuestres
+ 
+Materialidad
+ 
+al
+ 
+SAT)"
+ 
+CAPA  1:  PROBLEMA  HUMANO  
+●  Lo  que  siente:  ●  Paranoia:  "¿Mi  factura  del  proyecto  de  $1M  va  a  pasar  la  auditoría  o  
+creerán
+ 
+que
+ 
+lavo
+ 
+dinero?"
+ ●  Terror:  "El  contador  me  pide  pruebas  de  que  los  devs  existen  y  no  me  
+daran
+ 
+mi
+ 
+devolución
+ 
+de
+ 
+iva
+ 
+y
+ 
+es
+ 
+muchisimo
+ 
+para
+ 
+que
+ 
+me
+ 
+lo
+ 
+nieguen."
+ ●  Urgencia:  "Si  el  SAT  rechaza  una  deducción,  audita  a  uno  de  mis  
+clientes
+ 
+que
+ 
+compra
+ 
+facturas
+ 
+me
+ 
+va
+ 
+a
+ 
+auditar
+ 
+a
+ 
+mi
+ 
+también?."
+ ●  La  realidad  vivida:  ●  Pagas  $2M  a  una  Software  Factory.  Tienes  la  factura  (CFDI)  y  el  
+contrato
+ 
+PDF.
+ ●  Llega  auditoría  del  SAT.  Dice:  "El  software  es  intangible.  Pruébame  que  
+no
+ 
+es
+ 
+una
+ 
+operación
+ 
+simulada
+ 
+(EFOS)."
+ ●  Te  piden  bitácoras,  repositorios,  entregables.  NO  TIENES  NADA.  ●  Resultado:  Crédito  Fiscal  millonario  por  "Simulación  de  Operaciones".  
+CAPA  2:  LO  QUE  WE  LAW  HACE  ●  Contrato  con  Cláusulas  de  Materialidad:  ●  No  solo  protege  mi  dinero,  deﬁne  entregables  tangibles  (Reportes  de  
+Sprints,
+ 
+Bitácoras
+ 
+de
+ 
+Horas).
+ ●  Convierte  el  servicio  "intangible"  en  evidencia  física  para  el  auditor.  ●  Evidencia  de  "Fecha  Cierta":  ●  Gestión  de  ﬁrma  electrónica  avanzada  o  ratiﬁcación  que  prueba  que  el  
+contrato
+ 
+existía
+ 
+antes
+ 
+de
+ 
+la
+ 
+auditoría.
+ ●  Defensa  Anti-Simulación:  ●  Alineamos  el  objeto  social  de  tu  proveedor  con  el  servicio  facturado  
+(evita
+ 
+problemas
+ 
+de
+ 
+REPSE
+ 
+vs.
+ 
+Servicios
+ 
+Especializados).
+ 
+CAPA  3:  OBJETIVO  DE  PUBLICAR  ●  Por  qué  publicamos  esto:  ●  Atrae  a  Fundadores  y  CFOs  que  saben  que  el  SAT  está  cazando  
+facturas
+ 
+de
+ 
+servicios.
+ ●  Mensaje  Clave:  "El  código  en  GitHub  no  es  suﬁciente  para  Hacienda.  
+Necesitas
+ 
+el
+ 
+Contrato
+ 
+de
+ 
+Materialidad."
+ ●  Flujo  del  Lead:  ●  Lee:  "El  SAT  está  rechazando  facturas  de  software  por  falta  de  
+materialidad."
+ ●  Siente:  Pánico  frío  (Revisa  mentalmente  sus  facturas  de  diciembre).  ●  Descubre:  We  Law  blinda  la  operación  con  contratos  de  materialidad.  ●  Acción:  Agenda  llamada  para  revisar  sus  contratos  con  
+proveedores/clientes.
+ 
+ 
+COHORT  3:  ARQUITECTOS  E  INTERIORISTAS  (RELOADED)  
+TOPIC  CLUSTER:  "El  SAT  exige  la  Orden  de  Cambio  (Tu  
+excusa
+ 
+perfecta
+ 
+para
+ 
+cobrar
+ 
+extras)"
+ 
+CAPA  1:  PROBLEMA  HUMANO  ●  Lo  que  siente:  ●  Desgaste:  "Me  da  pena  cobrarle  cada  cosa  extra,  siento  que  abuso."  ●  Miedo:  "El  cliente  cree  que  soy  su  empleado  y  cambia  muros  a  
+capricho."
+ ●  Incertidumbre  Financiera:  "Gasté  en  material  extra  y  ahora  no  sé  cómo  
+justiﬁcarlo
+ 
+ﬁscalmente."
+ ●  La  realidad  vivida:  ●  Cliente:  "Oye,  ya  que  están  ahí,  cambien  el  piso  también."  (Por  
+WhatsApp).
+ ●  Tú  lo  haces.  Gastas  $50K  extras.  ●  Al  ﬁnal,  cliente  no  paga  o  y  en  tu  devolución  de  iva  el  SAT  cuestiona  por  
+qué
+ 
+facturaste
+ 
+"Supervisión"
+ 
+pero
+ 
+compraste
+ 
+"Mármol"
+ 
+(Discrepancia).
+ ●  Resultado:  Pierdes  dinero  y  generas  un  lío  contable.  
+CAPA  2:  LO  QUE  WE  LAW  HACE  ●  La  "Orden  de  Cambio"  Fiscal:  ●  Herramienta  legal  que  presentas  al  cliente:  "El  SAT  me  pide  que  ﬁrmes  
+esto
+ 
+para
+ 
+poder
+ 
+facturarte
+ 
+el
+ 
+cambio".
+ ●  Efecto:  El  cliente  deja  de  pedir  cambios  gratis  porque  hay  burocracia  de  
+por
+ 
+medio.
+ ●  Bitácora  de  Obra  con  Validez  Legal:  ●  Transforma  fotos  de  WhatsApp  en  un  Acta  de  Avance  de  Obra  oﬁcial.  ●  Sirve  como  prueba  de  "Materialidad"  para  deducir  los  materiales.  ●  Contrato  de  Mandato  para  Compras:  ●  Te  permite  comprar  muebles  a  nombre  del  cliente  sin  inﬂar  tus  
+ingresos
+ 
+acumulables
+ 
+(evita
+ 
+que
+ 
+pagues
+ 
+impuestos
+ 
+por
+ 
+dinero
+ 
+que
+ 
+no
+ 
+es
+ 
+tuyo).
+ 
+CAPA  3:  OBJETIVO  DE  PUBLICAR  ●  Por  qué  publicamos  esto:  ●  Atrae  arquitectos  que  sufren  Cambios  no  contemplados  (clientes  
+abusivos)
+ 
+y
+ 
+desorden
+ 
+ﬁscal.
+ ●  Mensaje  Clave:  "Usa  al  SAT  como  tu  policía  malo.  'No  soy  yo,  es  Hacienda  
+quien
+ 
+pide
+ 
+la
+ 
+ﬁrma'."
+ ●  Flujo  del  Lead:  
+●  Lee:  "¿Tu  cliente  pide  cambios  por  WhatsApp?  Estás  perdiendo  dinero  
+y
+ 
+arriesgando
+ 
+multas."
+ ●  Siente:  "¡Es  mi  día  a  día!  Odio  pedir  dinero  extra."  ●  Descubre:  We  Law  me  da  la  herramienta  para  cobrar  sin  pelear  
+(culpando
+ 
+al
+ 
+SAT).
+ ●  Acción:  Descarga  el  modelo  de  contrato/Agenda  asesoría.  
+ 
+COHORT  4:  MÉDICOS  
+ 
+TOPIC  CLUSTER:  "SAT  TE  ENVIÓ  UN  CORREO.  No  es  
+broma."
+ 
+CAPA  1:  PROBLEMA  HUMANO  ●  Lo  que  siente:  Pánico  existencial,  confusión  total  ("Soy  doctor,  no  contador").  ●  La  realidad:  SAT  audita  5  años  atrás.  Pide  receta  +  diagnóstico  para  validar  
+deducciones.
+ ●  El  dolor:  Perder  el  patrimonio  de  toda  una  vida  por  no  guardar  papeles.  CAPA  2:  LO  QUE  WE  LAW  HACE  (WIMED)  ●  Wimed  (Sistema  Fiscal-Médico):  Automatiza  la  creación  de  "Materialidad"  por  
+consulta.
+ ●  Defensa  Retroactiva:  Armamos  la  defensa  de  los  5  años  pasados.  ●  Resultado:  SAT  ve  orden  →  SAT  se  va.  CAPA  3:  OBJETIVO  DE  PUBLICAR  ●  Objetivo:  Capitalizar  el  miedo  actual  a  las  cartas  invitación  del  SAT.  ●  Lead:  Médico  con  alto  poder  adquisitivo  pero  cero  tiempo/conocimiento  
+ﬁscal.
+ ●  Cierre:  Inmediato  por  terror  a  la  multa.   
